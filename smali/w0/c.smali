@@ -66,7 +66,7 @@
 
     const-string v1, "userdata_moviearea"
 
-    const/4 v2, 0x3
+    const/4 v2, 0x6
 
     invoke-virtual {v0, v1, v2}, Lw0/b;->e(Ljava/lang/String;I)I
 

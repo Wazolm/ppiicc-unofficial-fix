@@ -74,6 +74,8 @@
 
 .field private b0:Landroid/widget/TextView;
 
+.field private movieAreaInput:Landroid/widget/EditText;
+
 .field private c0:D
 
 .field private d0:Landroid/widget/CheckBox;
@@ -1127,6 +1129,21 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/SeekBar;->setOnSeekBarChangeListener(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V
 
+    const v0, 0x7f09013e
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+    move-result-object v0
+    check-cast v0, Landroid/widget/EditText;
+    iput-object v0, p0, Lbos/consoar/imagestitch/ui/MainActivity;->movieAreaInput:Landroid/widget/EditText;
+    iget-wide v1, p0, Lbos/consoar/imagestitch/ui/MainActivity;->c0:D
+    double-to-int v1, v1
+    invoke-static {v1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v1, Lbos/consoar/imagestitch/ui/MovieAreaWatcher;
+    iget-object v2, p0, Lbos/consoar/imagestitch/ui/MainActivity;->Z:Landroid/widget/SeekBar;
+    invoke-direct {v1, v2}, Lbos/consoar/imagestitch/ui/MovieAreaWatcher;-><init>(Landroid/widget/SeekBar;)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
     const v0, 0x7f09009c
 
     .line 32
@@ -2098,6 +2115,26 @@
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     :goto_0
+
+    # Show the new numeric control only in movie-quote mode (mode index 4).
+    const v2, 0x7f090140
+
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v2
+
+    const/4 v3, 0x4
+
+    if-ne p1, v3, :cond_movie_area_hidden
+
+    invoke-virtual {v2, v0}, Landroid/view/View;->setVisibility(I)V
+
+    goto :cond_movie_area_visibility_done
+
+    :cond_movie_area_hidden
+    invoke-virtual {v2, v1}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_movie_area_visibility_done
     const/4 v2, 0x4
 
     if-ne p1, v2, :cond_1
@@ -4058,5 +4095,38 @@
 
     :cond_1
     :goto_0
+    return-void
+.end method
+
+.method public movieAreaMinus(Landroid/view/View;)V
+    .locals 3
+    iget-object v0, p0, Lbos/consoar/imagestitch/ui/MainActivity;->Z:Landroid/widget/SeekBar;
+    invoke-virtual {v0}, Landroid/widget/SeekBar;->getProgress()I
+    move-result v1
+    if-lez v1, :done_minus
+    add-int/lit8 v1, v1, -0x1
+    invoke-virtual {v0, v1}, Landroid/widget/SeekBar;->setProgress(I)V
+    iget-object v0, p0, Lbos/consoar/imagestitch/ui/MainActivity;->movieAreaInput:Landroid/widget/EditText;
+    invoke-static {v1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v2
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :done_minus
+    return-void
+.end method
+
+.method public movieAreaPlus(Landroid/view/View;)V
+    .locals 3
+    iget-object v0, p0, Lbos/consoar/imagestitch/ui/MainActivity;->Z:Landroid/widget/SeekBar;
+    invoke-virtual {v0}, Landroid/widget/SeekBar;->getProgress()I
+    move-result v1
+    const/16 v2, 0x32
+    if-ge v1, v2, :done_plus
+    add-int/lit8 v1, v1, 0x1
+    invoke-virtual {v0, v1}, Landroid/widget/SeekBar;->setProgress(I)V
+    iget-object v0, p0, Lbos/consoar/imagestitch/ui/MainActivity;->movieAreaInput:Landroid/widget/EditText;
+    invoke-static {v1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v2
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :done_plus
     return-void
 .end method

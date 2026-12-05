@@ -17,7 +17,7 @@
 
 
 # static fields
-.field private static N:Z = false
+.field private static N:Z
 
 
 # instance fields

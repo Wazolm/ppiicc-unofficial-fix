@@ -8,10 +8,14 @@
 
 PPIICC is an Android app for stitching long screenshots. It can automatically detect common areas (such as the status bar) across multiple screenshots, crop them, and stitch them into a single long image. This repository is an archive of the project files after a user fixed a bug in the app. No official support is provided.
 
-## Bug Fixed
+## Bug Fixed and Optimizations
 
 - Fixed a **crash that occurred when clicking "Stitch" again after deleting a preview image**.
-- Scope of changes: Only code related to the above bug was modified. All other functionality remains unchanged.
+- **Optimized the adjustment of the line area ratio in "Movie Subtitle Stitching" mode**:
+  - Increased the total subdivision ratio from 30 to 50 for finer control.
+  - Replaced the original horizontal drag bar with a "number input field + stepper" (e.g., `[-] [ 3 ] [+]`).
+  - Supports tapping the input field to bring up the numeric keyboard and input an integer from 0 to 50. The +/- buttons adjust the value by 1 each time, the default value is set to 6, and integer and range validation is performed after input.
+- Scope of changes: Only code related to the above changes was modified. All other functionality remains unchanged.
 
 ## Relationship with the Original Project
 
