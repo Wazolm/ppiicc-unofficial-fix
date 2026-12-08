@@ -563,7 +563,7 @@
 
     int-to-double v0, v0
 
-    const-wide/high16 v2, 0x403e000000000000L    # 30.0
+    const-wide/high16 v2, 0x4049000000000000L    # 50.0
 
     div-double/2addr v0, v2
 
